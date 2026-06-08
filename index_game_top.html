@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>つみあげブーブーのゲーム画面</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page">
+    <div id="score-container">スコア: 0</div>
+    <div id="difficulty-container">
+        <button class="diff-btn active" onclick="selectDifficulty('Beginner')">初級</button>
+        <button class="diff-btn" onclick="selectDifficulty('Intermediate')">中級</button>
+        <button class="diff-btn" onclick="selectDifficulty('Advanced')">上級</button>
+    </div>
+    <div id="play-field" style="background-image: url('./image/sky.png'); background-size: cover; background-position: center;">
+        <div id="pig-block"></div>
+        <div id="dropping-pig"></div>
+        <div id="game-over">
+            <h1>GAME OVER</h1>
+            <p>積み上げ失敗ブー！</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="startGame()">もう一度遊ぶ</button>
+                <button onclick="window.location.href='index.html'" style="background-color: #757575;">終了する</button>
+            </div>
+        </div>
+        <div id="game-clear">
+            <h1>CLEAR!</h1>
+            <p>10個積み上げ成功だブー！最高だブー！</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="startGame()">もう一度遊ぶ</button>
+                <button onclick="window.location.href='index.html'" style="background-color: #757575;">終了する</button>
+            </div>
+        </div>
+        <div id="stage-clear-overlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 100; justify-content: center; align-items: center; flex-direction: column; border-radius: 15px;">
+            <img id="stage-clear-img" src="./image/first_stage_clear.png" alt="クリア！" style="max-width: 80%; border-radius: 10px; margin-bottom: 20px;">
+            <h2 id="stage-clear-text" style="color: white; margin-bottom: 20px;">初級クリアおめでとうだブー！</h2>
+            <button id="stage-clear-btn" class="footer-button orange-btn" onclick="continueToNextLevel()">中級に挑戦する！</button>
+        </div>
+        <div id="countdown-overlay" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: transparent; z-index: 200; justify-content: center; align-items: center; border-radius: 15px;">
+            <div id="countdown-number" style="font-size: 120px; color: #ff6b6b; font-weight: bold; text-shadow: 4px 4px 0px #fff; -webkit-text-stroke: 2px #fff;"></div>
+        </div>
+    </div>
+
+    <!-- 下部操作ボタン -->
+    <div class="button-container">
+        <button id="manual-btn" class="footer-button manual-btn" onclick="openManual()" aria-controls="manual-panel" aria-expanded="false"><span class="manual-icon">📖</span> 使い方</button>
+        <button class="footer-button orange-btn" onclick="startGame()">ゲームスタート</button>
+        <button id="pause-btn" class="footer-button gray-btn" onclick="togglePause()">ゲーム一時停止</button>
+    </div>
+
+    <!-- 使い方ダイアログ -->
+    <dialog id="manual-panel" class="manual-dialog">
+        <div class="manual-card">
+            <div class="manual-panel__header">
+                <h2 id="manual-title">遊び方説明書</h2>
+                <button class="manual-panel__close" type="button" onclick="closeManual()" aria-label="使い方を閉じる">&times;</button>
+            </div>
+            <div class="manual-panel__body">
+                <section>
+                    <h3>ゲームの目的</h3>
+                    <p>空からゆらゆら降りてくるブタさんを、下のブタさんの上にタイミングよく積み上げよう！<span class="highlight">10個</span>積めばステージクリアだブー！</p>
+                </section>
+                <section>
+                    <h3>操作方法</h3>
+                    <ul>
+                        <li><span class="highlight">左右矢印キー（← →）</span>：下の土台を動かしてナイスキャッチ！</li>
+                        <li><span class="highlight">画面をクリック</span>：ブタさんを切り離して落下させるブー。</li>
+                        <li><span class="highlight">一時停止ボタン</span>：ちょっと休憩したい時に使うブー。</li>
+                        <li><span class="highlight">レベルアップ</span>：ステージをクリアすると、次の難易度が解放（アンロック）されるブー！</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>攻略のヒント</h3>
+                    <p>中級や上級は、前のステージをクリアしないと挑戦できない特別なモードだブー。失敗しても今のレベルから何度でもリトライできるから、あきらめずに積み上げるブー！</p>
+                </section>
+            </div>
+        </div>
+    </dialog>
+
+<script src="./script_game.js"></script>
+
+</body>
+</html>
